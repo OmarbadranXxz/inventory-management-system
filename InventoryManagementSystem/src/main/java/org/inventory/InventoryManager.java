@@ -42,26 +42,30 @@ public class InventoryManager {
             FileReader reader = new FileReader("inventory.txt");
             BufferedReader bufferedReader = new BufferedReader(reader);
             products.clear(); // عشان لو اتنادت أكتر من مرة، مفيش تكرار
-            String line = bufferedReader.readLine();
-            while(line!= null){ //بتقرأ الملف سطر سطر و ترجعه ع صورة .readLine() >> String
-                String [] data = line.split(","); // لأننا مش عارفين عدد السطور الموجودة في الملف، نستخدم while.
+            String line;
+//بتقرأ الملف سطر سطر و ترجعه ع صورة .readLine() >> String
+    while ((line = bufferedReader.readLine()) != null) {  // لأننا مش عارفين عدد السطور الموجودة في الملف، نستخدم while.
+    if (line.isBlank()) continue;
+        
+            try {
+                String[] data = line.split(",");
                 int id = Integer.parseInt(data[0].trim());
                 String name = data[1].trim();
                 double price = Double.parseDouble(data[2].trim());
                 int quantity = Integer.parseInt(data[3].trim());
                 Product p = new Product(id, name, price, quantity);
                 products.add(p);
-                line = bufferedReader.readLine();
+            } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+                System.out.println("Skipping bad line: " + line);
             }
-
-            bufferedReader.close();
         }
-
+        bufferedReader.close();
+        }
         catch (FileNotFoundException e) {
-            System.out.println("Inventory file not found. Starting with empty inventory.");
+        System.out.println("Inventory file not found. Starting with empty inventory.");
         }
         catch (IOException e) {
-            System.out.println(e.getMessage());
+        System.out.println(e.getMessage());
         }
     }
 
