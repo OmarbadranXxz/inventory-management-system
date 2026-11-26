@@ -57,7 +57,9 @@ public class InventoryManager {
             bufferedReader.close();
         }
 
-
+        catch (FileNotFoundException e) {
+            System.out.println("Inventory file not found. Starting with empty inventory.");
+        }
         catch (IOException e) {
             System.out.println(e.getMessage());
         }
